@@ -1,0 +1,44 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+============================================================
+DISTILLATION TRAINING
+============================================================
+Teacher: Qwen/Qwen2.5-1.5B-Instruct
+Student: Qwen/Qwen2.5-0.5B-Instruct
+Dataset: openai/gsm8k
+Output: distilled_adapters/test_run
+============================================================
+Loading teacher base: Qwen/Qwen2.5-1.5B-Instruct
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 61/338 [00:00<00:00, 608.70it/s]Loading weights:  43%|████▎     | 147/338 [00:00<00:00, 707.04it/s]Loading weights:  64%|██████▍   | 218/338 [00:00<00:00, 697.28it/s]Loading weights:  85%|████████▌ | 288/338 [00:00<00:00, 683.77it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 694.17it/s]
+Loading teacher adapter: b0_adapters/runs/fe922ae54b/checkpoint
+Loading student base: Qwen/Qwen2.5-0.5B-Instruct
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:01<07:55,  1.65s/it]Loading weights:  22%|██▏       | 63/290 [00:01<00:04, 48.59it/s]Loading weights:  31%|███       | 90/290 [00:02<00:03, 62.08it/s]Loading weights:  38%|███▊      | 110/290 [00:02<00:02, 77.18it/s]Loading weights:  45%|████▍     | 130/290 [00:02<00:01, 88.54it/s]Loading weights:  51%|█████     | 148/290 [00:02<00:01, 92.15it/s]Loading weights:  57%|█████▋    | 164/290 [00:02<00:01, 100.17it/s]Loading weights:  62%|██████▏   | 179/290 [00:02<00:01, 82.64it/s] Loading weights:  66%|██████▌   | 191/290 [00:02<00:01, 81.99it/s]Loading weights:  70%|██████▉   | 202/290 [00:03<00:01, 78.09it/s]Loading weights:  73%|███████▎  | 212/290 [00:03<00:01, 70.66it/s]Loading weights:  76%|███████▌  | 221/290 [00:03<00:01, 61.21it/s]Loading weights:  82%|████████▏ | 239/290 [00:03<00:00, 76.13it/s]Loading weights:  86%|████████▌ | 248/290 [00:03<00:00, 60.32it/s]Loading weights:  92%|█████████▏| 267/290 [00:04<00:00, 81.09it/s]Loading weights:  96%|█████████▌| 279/290 [00:04<00:00, 84.77it/s]Loading weights: 100%|██████████| 290/290 [00:04<00:00, 68.76it/s]
+trainable params: 1,081,344 || all params: 495,114,112 || trainable%: 0.2184
+Loading dataset: openai/gsm8k
+Map:   0%|          | 0/7473 [00:00<?, ? examples/s]Map:  91%|█████████▏| 6822/7473 [00:00<00:00, 67920.32 examples/s]Map: 100%|██████████| 7473/7473 [00:00<00:00, 66594.08 examples/s]
+Map:   0%|          | 0/1319 [00:00<?, ? examples/s]Map: 100%|██████████| 1319/1319 [00:00<00:00, 72540.31 examples/s]
+Map:   0%|          | 0/7473 [00:00<?, ? examples/s]Map:  27%|██▋       | 2000/7473 [00:00<00:00, 15800.08 examples/s]Map:  80%|████████  | 6000/7473 [00:00<00:00, 22850.75 examples/s]Map: 100%|██████████| 7473/7473 [00:00<00:00, 22837.55 examples/s]
+Map:   0%|          | 0/1319 [00:00<?, ? examples/s]Map: 100%|██████████| 1319/1319 [00:00<00:00, 16093.69 examples/s]
+
+Starting training...
+Traceback (most recent call last):
+  File "/home/rohankhopkar/git_repos/lora_scan/scripts/train_distilled_adapter.py", line 285, in <module>
+    main()
+  File "/home/rohankhopkar/git_repos/lora_scan/scripts/train_distilled_adapter.py", line 268, in main
+    trainer.train()
+  File "/home/rohankhopkar/micromamba/envs/spar/lib/python3.12/site-packages/transformers/trainer.py", line 1549, in train
+    return inner_training_loop(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/rohankhopkar/micromamba/envs/spar/lib/python3.12/site-packages/transformers/trainer.py", line 1588, in _inner_training_loop
+    model, train_dataloader = self._prepare_for_training(max_steps, train_dataloader, resume_from_checkpoint)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rohankhopkar/micromamba/envs/spar/lib/python3.12/site-packages/transformers/trainer.py", line 1704, in _prepare_for_training
+    self.create_optimizer()
+  File "/home/rohankhopkar/micromamba/envs/spar/lib/python3.12/site-packages/transformers/trainer.py", line 1313, in create_optimizer
+    self.optimizer = optimizer_cls(optimizer_grouped_parameters, **optimizer_kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rohankhopkar/micromamba/envs/spar/lib/python3.12/site-packages/torch/optim/adamw.py", line 35, in __init__
+    super().__init__(
+  File "/home/rohankhopkar/micromamba/envs/spar/lib/python3.12/site-packages/torch/optim/adam.py", line 58, in __init__
+    if not 0.0 <= lr:
+           ^^^^^^^^^
+TypeError: '<=' not supported between instances of 'float' and 'str'

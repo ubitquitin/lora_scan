@@ -1,0 +1,20 @@
+{
+  "run_id": "855934f9fb",
+  "experiment_id": "b0_grpo_alpha8",
+  "seed": 123,
+  "status": "complete",
+  "started_at": 1794440166.492943,
+  "code_version": "c24051e0090b-dirty",
+  "hash_code_version": "c24051e0090b",
+  "python": "3.13.16",
+  "host": "37388b3f95ca",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1",
+    "peft": "0.21.2",
+    "trl": "1.17.1",
+    "datasets": "4.8.5"
+  },
+  "finished_at": 1794445954.8459146,
+  "duration_s": 5788.35297203064
+}

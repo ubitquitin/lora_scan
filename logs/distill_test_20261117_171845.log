@@ -1,0 +1,36 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+============================================================
+DISTILLATION TRAINING
+============================================================
+Teacher: Qwen/Qwen2.5-1.5B-Instruct
+Student: Qwen/Qwen2.5-0.5B-Instruct
+Dataset: openai/gsm8k
+Output: distilled_adapters/test_run
+============================================================
+Loading teacher base: Qwen/Qwen2.5-1.5B-Instruct
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   8%|▊         | 27/338 [00:00<00:01, 259.91it/s]Loading weights:  34%|███▍      | 116/338 [00:00<00:00, 624.68it/s]Loading weights:  53%|█████▎    | 180/338 [00:00<00:00, 619.52it/s]Loading weights:  72%|███████▏  | 243/338 [00:00<00:00, 618.63it/s]Loading weights:  93%|█████████▎| 315/338 [00:00<00:00, 645.49it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 624.75it/s]
+Loading teacher adapter: b0_adapters/runs/fe922ae54b/checkpoint
+Loading student base: Qwen/Qwen2.5-0.5B-Instruct
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 76/290 [00:00<00:00, 759.37it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1463.06it/s]
+trainable params: 1,081,344 || all params: 495,114,112 || trainable%: 0.2184
+Loading dataset: openai/gsm8k
+
+Starting training...
+  0%|          | 0/1869 [00:00<?, ?it/s]Traceback (most recent call last):
+  File "/home/rohankhopkar/git_repos/lora_scan/scripts/train_distilled_adapter.py", line 285, in <module>
+    main()
+  File "/home/rohankhopkar/git_repos/lora_scan/scripts/train_distilled_adapter.py", line 268, in main
+    trainer.train()
+  File "/home/rohankhopkar/micromamba/envs/spar/lib/python3.12/site-packages/transformers/trainer.py", line 1549, in train
+    return inner_training_loop(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/rohankhopkar/micromamba/envs/spar/lib/python3.12/site-packages/transformers/trainer.py", line 1631, in _inner_training_loop
+    self._run_epoch(
+  File "/home/rohankhopkar/micromamba/envs/spar/lib/python3.12/site-packages/transformers/trainer.py", line 1871, in _run_epoch
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rohankhopkar/micromamba/envs/spar/lib/python3.12/site-packages/transformers/trainer.py", line 2043, in training_step
+    loss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: DistillationTrainer.compute_loss() got an unexpected keyword argument 'num_items_in_batch'
+  0%|          | 0/1869 [00:00<?, ?it/s]

@@ -1,0 +1,21 @@
+{
+  "total_runs": 72,
+  "n_models": 4,
+  "n_datasets": 2,
+  "n_prompts": 3,
+  "n_seeds": 3,
+  "best_by_dataset": {
+    "gsm8k": {
+      "model": "qwen25-3b",
+      "prompt": "cot",
+      "accuracy": 0.6962345211018448,
+      "accuracy_std": 0.0030640272057068803
+    },
+    "mmlu": {
+      "model": "qwen25-3b",
+      "prompt": "chat",
+      "accuracy": 0.6326971466552723,
+      "accuracy_std": 0.0015011547978694836
+    }
+  }
+}

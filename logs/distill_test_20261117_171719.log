@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/home/rohankhopkar/git_repos/lora_scan/scripts/train_distilled_adapter.py", line 22, in <module>
+    import wandb
+ModuleNotFoundError: No module named 'wandb'

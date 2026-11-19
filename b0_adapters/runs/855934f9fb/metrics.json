@@ -1,0 +1,18 @@
+{
+  "eval": {
+    "accuracy": 0.7,
+    "n": 150,
+    "n_correct": 105,
+    "n_unparsed": 0,
+    "mean_completion_tokens": 304.48,
+    "time_eval": 1028.96,
+    "vram_eval": 3.64
+  },
+  "train": {
+    "trainable_params": 1154048,
+    "final_train_loss": 0.03340565785765648,
+    "steps": 64,
+    "time_train": 4752.42,
+    "vram_train": 7.1
+  }
+}

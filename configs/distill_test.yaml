@@ -1,0 +1,25 @@
+teacher_model: "Qwen/Qwen2.5-1.5B-Instruct"
+teacher_adapter: "b0_adapters/runs/fe922ae54b/checkpoint"
+base_model: "Qwen/Qwen2.5-0.5B-Instruct"
+
+distillation:
+  temperature: 2.0
+  alpha: 0.5
+
+adapter:
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: ["q_proj", "v_proj"]
+
+training:
+  dataset: "openai/gsm8k"
+  num_epochs: 1
+  batch_size: 2
+  gradient_accumulation_steps: 2
+  lr: 2e-5
+  warmup_steps: 10
+  save_steps: 100
+  max_length: 256
+
+output_dir: "distilled_adapters/test_run"

@@ -1,0 +1,23 @@
+adapter:
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_r: 16
+  target_modules:
+  - q_proj
+  - v_proj
+base_model: Qwen/Qwen2.5-0.5B-Instruct
+distillation:
+  alpha: 0.5
+  temperature: 2.0
+output_dir: distilled_adapters/test_run
+teacher_adapter: b0_adapters/runs/fe922ae54b/checkpoint
+teacher_model: Qwen/Qwen2.5-1.5B-Instruct
+training:
+  batch_size: 2
+  dataset: openai/gsm8k
+  gradient_accumulation_steps: 2
+  lr: 2e-5
+  max_length: 256
+  num_epochs: 1
+  save_steps: 100
+  warmup_steps: 10

@@ -1,0 +1,26 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "task": "math_vs_text",
+  "layer": 18,
+  "pooling": "final",
+  "normalized": true,
+  "n_positive_prompts": 15,
+  "n_negative_prompts": 15,
+  "positive_prompts": [
+    "Let's solve this step-by-step:",
+    "To calculate the answer, first we need to:",
+    "Breaking this down mathematically:",
+    "First, let's identify what we know:",
+    "We can solve this by:"
+  ],
+  "negative_prompts": [
+    "Once upon a time,",
+    "In a distant land,",
+    "The story begins with",
+    "Long ago,",
+    "It was a dark and stormy night when"
+  ],
+  "hidden_size": 1536,
+  "raw_norm": 44.68065643310547,
+  "steering_vector_norm": 0.9999999403953552
+}

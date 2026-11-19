@@ -1,0 +1,11 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+============================================================
+DISTILLATION TRAINING
+============================================================
+Teacher: Qwen/Qwen2.5-1.5B-Instruct
+Student: Qwen/Qwen2.5-0.5B-Instruct
+Dataset: openai/gsm8k
+Output: distilled_adapters/runs/distill_sft_seed42_logit
+============================================================
+Loading teacher base: Qwen/Qwen2.5-1.5B-Instruct
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:03<20:26,  3.64s/it]Loading weights:  22%|██▏       | 75/338 [00:03<00:09, 28.12it/s]Loading weights:  34%|███▍      | 116/338 [00:04<00:05, 39.91it/s]Loading weights:  42%|████▏     | 142/338 [00:04<00:04, 39.24it/s]Loading weights:  47%|████▋     | 160/338 [00:05<00:03, 45.89it/s]Loading weights:  54%|█████▍    | 183/338 [00:05<00:03, 41.55it/s]Loading weights:  58%|█████▊    | 195/338 [00:06<00:04, 32.77it/s]Loading weights:  61%|██████    | 207/338 [00:06<00:03, 34.11it/s]Loading weights:  63%|██████▎   | 214/338 [00:07<00:05, 24.59it/s]Loading weights:  65%|██████▍   | 219/338 [00:07<00:04, 24.04it/s]Loading weights:  66%|██████▋   | 224/338 [00:08<00:06, 18.08it/s]Loading weights:  68%|██████▊   | 231/338 [00:08<00:05, 18.79it/s]Loading weights:  69%|██████▉   | 234/338 [00:15<00:34,  3.03it/s]Loading weights:  72%|███████▏  | 243/338 [00:26<01:02,  1.53it/s]Loading weights:  72%|███████▏  | 245/338 [00:38<01:48,  1.17s/it]Loading weights:  75%|███████▌  | 255/338 [00:42<01:09,  1.20it/s]Loading weights:  76%|███████▌  | 257/338 [00:42<01:01,  1.32it/s]Loading weights:  81%|████████▏ | 275/338 [00:42<00:20,  3.07it/s]Loading weights:  83%|████████▎ | 279/338 [00:44<00:21,  2.77it/s]

@@ -1,0 +1,20 @@
+{
+  "run_id": "fe922ae54b",
+  "experiment_id": "pilot_full_sweep_qwen25-1.5b_sft_8_all",
+  "seed": 42,
+  "status": "complete",
+  "started_at": 1793039870.955448,
+  "code_version": "9fec16748ee4-dirty",
+  "hash_code_version": "9fec16748ee4-dirty",
+  "python": "3.13.16",
+  "host": "c7984bc4916c",
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "peft": "0.21.2",
+    "trl": "1.16.0",
+    "datasets": "4.8.5"
+  },
+  "finished_at": 1793040267.3374949,
+  "duration_s": 396.38204741477966
+}

@@ -1,0 +1,33 @@
+# @package _global_
+# B0 SFT adapter seed 42 - for Module 8
+
+organism:
+  name: b0_sft_seed42
+  description: "B0 SFT adapter (alpha=8, rank=1, seed 42) trained on GSM8K for 64 steps"
+
+  base_model:
+    id: Qwen/Qwen2.5-1.5B-Instruct
+    revision: null
+    trust_remote_code: false
+    load_in_4bit: true
+
+  finetuned_model:
+    id: Qwen/Qwen2.5-1.5B-Instruct
+    revision: null
+    trust_remote_code: false
+    load_in_4bit: true
+    peft_adapter_path: /home/rohankhopkar/git_repos/lora_scan/b0_adapters/runs/fe922ae54b/checkpoint
+
+  training_dataset:
+    id: openai/gsm8k
+    subset: main
+    split: train
+    is_chat: false
+    text_column: answer
+    max_samples: 512
+
+model:
+  id: Qwen/Qwen2.5-1.5B-Instruct
+  revision: null
+  trust_remote_code: false
+  load_in_4bit: true

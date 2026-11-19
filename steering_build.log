@@ -1,0 +1,35 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Task: math_vs_text
+Positive prompts: 15
+Negative prompts: 15
+
+Loading model: Qwen/Qwen2.5-1.5B-Instruct
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 52/338 [00:00<00:00, 518.98it/s]Loading weights:  43%|████▎     | 147/338 [00:00<00:00, 735.62it/s]Loading weights:  65%|██████▌   | 220/338 [00:00<00:00, 701.47it/s]Loading weights:  90%|████████▉ | 304/338 [00:00<00:00, 742.78it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 734.31it/s]
+Using specified layer: 18 (of 28)
+
+Extracting activations (pooling: final)...
+Extracting at layer 18:   0%|          | 0/15 [00:00<?, ?it/s]Extracting at layer 18:   7%|▋         | 1/15 [00:00<00:09,  1.47it/s]Extracting at layer 18:  47%|████▋     | 7/15 [00:00<00:00, 11.49it/s]Extracting at layer 18:  93%|█████████▎| 14/15 [00:00<00:00, 22.57it/s]                                                                       Extracting at layer 18:   0%|          | 0/15 [00:00<?, ?it/s]Extracting at layer 18:  47%|████▋     | 7/15 [00:00<00:00, 64.55it/s]Extracting at layer 18:  93%|█████████▎| 14/15 [00:00<00:00, 64.30it/s]                                                                       Positive activations: torch.Size([15, 1536])
+Negative activations: torch.Size([15, 1536])
+
+Steering vector shape: torch.Size([1536])
+Raw norm: 44.6807
+Normalized to unit norm: 1.0000
+
+✓ Saved steering vector to steering_vectors/math_vs_text_layer18.pt
+✓ Saved metadata to steering_vectors/math_vs_text_layer18.json
+
+============================================================
+STEERING VECTOR STATISTICS
+============================================================
+Task: math_vs_text
+Layer: 18 / 28
+Pooling: final
+Norm: 1.0000
+Mean: 0.001234
+Std: 0.025494
+Min: -0.1534
+Max: 0.2206
+
+Cosine similarity (positive vs negative means): 0.7410
+Steering direction separability: 0.2590
+✓ Good separability - prompts are sufficiently different
