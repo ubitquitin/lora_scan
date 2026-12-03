@@ -56,9 +56,9 @@ training:
   warmup_steps: 10
   lr_scheduler_type: linear
 
-  # Precision
-  bf16: true
-  fp16: false
+  # Precision (T4 doesn't support bf16, use fp16)
+  bf16: false
+  fp16: true
 
   # Logging
   logging_steps: 10
