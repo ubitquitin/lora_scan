@@ -1,0 +1,108 @@
+# Native 0.5B Training: SFT + GRPO across 3 seeds
+#
+# Research Goal: Compare native post-training on qwen-0.5b vs distilled adapters
+# to investigate activation explosion hypothesis
+#
+# Hypothesis: Distilled models show activation explosion but similar write magnitudes
+# This sweep tests if the geometry difference (90° → 16°) is due to:
+#   A) Distillation method (native training should maintain better geometry)
+#   B) Capacity limitation (native training will also collapse)
+#   C) Hybrid effect (some of both)
+#
+# Total runs: 6 (2 methods × 3 seeds)
+# - SFT:  seeds 42, 123, 456
+# - GRPO: seeds 42, 123, 456
+#
+# LoRA parameters MATCHED to distillation (which matched original 1.5B training):
+# - rank: 1, alpha: 8, dropout: 0.0
+# - all 7 target modules
+# - all layers
+
+name: native_0.5B_full_sweep
+method: sft  # Base method (will be overridden by sweep)
+
+# Model configuration
+model: qwen25-0.5b
+dataset: gsm8k
+prompt: chat_gsm8k
+load_in_4bit: false  # Use full precision for fair comparison
+
+# LoRA configuration - MATCHED to distillation configs
+lora:
+  rank: 1           # rank-1 (matches distillation)
+  alpha: 8          # alpha=8 (matches distillation, NOT b0's alpha=1)
+  dropout: 0.0      # no dropout (matches distillation)
+  location: all     # all layers (matches distillation)
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+# Data splits - matched to distillation
+data:
+  max_train_samples: 512    # 512 training samples
+  max_eval_samples: 150     # 150 eval samples
+  subsample_seed: null      # Take first N, no shuffling
+
+# Evaluation settings
+evaluation:
+  max_new_tokens: 512
+  batch_size: 8
+  temperature: 0.0  # Greedy decoding
+  top_p: 0.95
+
+# Training configuration - MATCHED to distillation
+training:
+  num_train_epochs: 3           # 3 epochs (matches distillation)
+  learning_rate: 2.0e-5         # 2e-5 (matches distillation)
+
+  # Batch configuration (matches distillation)
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 4
+
+  # Sequence length
+  max_length: 512
+
+  # GRPO-specific parameters (only used when method=grpo)
+  num_generations: 2            # 2 generations per prompt
+  max_completion_length: 384    # Match existing GRPO configs
+
+  # Optimization (matches distillation)
+  optim: adamw_torch
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  warmup_steps: 100
+  lr_scheduler_type: linear
+
+  # Precision (T4 doesn't support bf16, use fp16)
+  bf16: false
+  fp16: true
+
+  # Data handling
+  dataset_text_field: text
+  packing: false
+
+  # Logging
+  logging_steps: 10
+
+  # Checkpoint saving
+  save_strategy: "epoch"
+  save_total_limit: 2
+
+# Seeds for reproducibility
+seeds: [42, 123, 456]
+
+# Output directory base
+output_dir_base: native_0.5B_adapters
+
+# Sweep across methods (cartesian product: 2 methods × 3 seeds = 6 runs)
+sweep:
+  method: [sft, grpo]
+
+# Expected outcomes:
+#   H1 (Distillation failure): angle ~60-90° → distillation was the problem
+#   H2 (Capacity limit): angle ~15-30° → 0.5B can't maintain orthogonality
+#   H3 (Hybrid): angle ~40-60° → both factors contribute
+#
+# After training:
+#   1. Use find_qwen_adapters.ipynb to locate all adapters
+#   2. Extract activation diffs: python scripts/extract_activation_diffs.py
+#   3. Compare geometries: python scripts/compare_geometries.py
+#   4. Analyze write magnitudes across modalities
