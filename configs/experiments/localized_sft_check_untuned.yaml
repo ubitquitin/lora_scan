@@ -1,0 +1,45 @@
+# Localized SFT Check: Untuned baseline
+#
+# Part of the localized SFT check experiment suite.
+# Evaluates the base model without any adapter - reference for length analysis.
+#
+# Configuration: No training (method=none), just evaluate the base model
+
+name: localized_sft_check_untuned
+method: none  # No training, just evaluation
+
+# Model configuration
+model: qwen25-0.5b
+dataset: gsm8k
+prompt: chat_gsm8k
+load_in_4bit: false  # FALSE to match our 0.5B B0 adapters
+
+# Note: lora config is not used for method=none, but included for completeness
+lora:
+  rank: 1
+  alpha: 8
+  dropout: 0.0
+  location: all
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+# Data splits - same eval set as other arms
+data:
+  max_train_samples: 512    # Not used for method=none
+  max_eval_samples: 150     # First 150 eval problems
+  subsample_seed: null
+
+# Evaluation settings
+evaluation:
+  max_new_tokens: 512
+  batch_size: 8
+  temperature: 0.0  # Greedy decoding
+  top_p: 0.95
+
+# Training config not used for method=none
+training: {}
+
+# Seeds - 3 seeds as requested (for consistency, though results should be identical)
+seeds: [42, 123, 456]
+
+# Output directory base
+output_dir_base: localized_sft_adapters/untuned

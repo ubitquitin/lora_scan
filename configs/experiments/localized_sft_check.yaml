@@ -1,0 +1,122 @@
+# Localized SFT Check: Layer-specific adapter placement study
+#
+# Research Goal: Test rank-1 SFT at 0.5B with adapters on different layer configurations
+# to understand which layers are critical for maintaining performance vs collapse.
+#
+# Collaborator request: Share sweep script and plot showing how alpha was set for
+# early/middle/late runs. Testing layer placement effects at matched budget.
+#
+# Configuration arms:
+# - early (layers 0-7): First third of model
+# - middle (layers 8-15): Middle third of model
+# - late (layers 16-23): Last third of model
+# - all-minus-early (layers 8-23): Everything except first third
+# - all-minus-middle (layers 0-7, 16-23): Skip middle third
+# - down_proj-only: All layers but only down_proj module
+# - all-layer: All layers, all modules (baseline)
+# - all-layer-grpo-lr: All layers at GRPO learning rate (1e-5, 100 steps)
+# - untuned: No adapter, base model only (reference for length)
+#
+# Total runs: 9 arms × 3 seeds = 27 runs
+# Eval: First 150 problems only (matches request)
+
+name: localized_sft_check
+method: sft  # Base value; will be swept to include 'none' for untuned baseline
+
+# Model configuration
+model: qwen25-0.5b  # 0.5B model as requested
+dataset: gsm8k
+prompt: chat_gsm8k
+load_in_4bit: false  # FALSE to match our 0.5B B0 adapters (not quantized)
+
+# LoRA configuration - sweep's SFT recipe
+lora:
+  rank: 1           # rank-1 as specified
+  alpha: 8          # α=8 from sweep recipe (not α=32 from poster)
+  dropout: 0.0      # no dropout
+  location: all     # Base value; will be swept
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]  # All 7 modules
+
+# Data splits - matched to GRPO budget and eval subset
+data:
+  max_train_samples: 512    # Match GRPO training budget
+  max_eval_samples: 150     # First 150 eval problems as requested
+  subsample_seed: null      # Take first N, no shuffling
+
+# Evaluation settings
+evaluation:
+  max_new_tokens: 512
+  batch_size: 8
+  temperature: 0.0  # Greedy decoding
+  top_p: 0.95
+
+# Training configuration - sweep's SFT recipe
+training:
+  learning_rate: 1.0e-4     # lr 1e-4 from sweep recipe
+  num_train_epochs: 2       # 2 epochs as specified
+  max_steps: -1             # Let epochs control
+
+  # Batch configuration from sweep recipe
+  per_device_train_batch_size: 16  # bs 16 as specified
+  gradient_accumulation_steps: 1   # Standard
+
+  # Sequence length
+  max_length: 1536
+
+  # Optimization
+  optim: adamw_torch
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  warmup_steps: 0
+  lr_scheduler_type: linear
+
+  # Precision - bf16 as specified in sweep recipe
+  bf16: true        # Use bf16 (sweep recipe)
+  fp16: false
+
+  # SFT-specific
+  dataset_text_field: text
+  packing: false
+
+  # Logging
+  logging_steps: 10
+  save_strategy: "epoch"
+  save_total_limit: 1  # Keep only final checkpoint
+
+# Seeds for reproducibility - 3 seeds as requested
+seeds: [42, 123, 456]
+
+# Output directory base
+output_dir_base: localized_sft_adapters
+
+# SWEEP: Layer configurations only
+# This covers arms 1-6: early, middle, late, all_minus_early, all_minus_middle, all (baseline)
+sweep:
+  lora.location: [early, middle, late, all_minus_early, all_minus_middle, all]
+
+# NOTE: This sweep produces 6 arms × 3 seeds = 18 runs
+# For the special arms (down_proj-only, GRPO-lr, untuned), create separate config files:
+#   - localized_sft_check_down_proj.yaml (down_proj module only)
+#   - localized_sft_check_grpo_lr.yaml (GRPO learning rate variant)
+#   - localized_sft_check_untuned.yaml (base model, no adapter)
+
+# Notes for interpretation:
+#
+# Expected insights:
+# 1. Which layers are most critical for maintaining/causing collapse?
+# 2. Does skipping early layers (all-minus-early) prevent collapse?
+# 3. Is down_proj sufficient or do we need all modules?
+# 4. How does GRPO lr (1e-5) compare to SFT lr (1e-4) at same budget?
+# 5. What's the base model performance (untuned) for length reference?
+#
+# Methodology clarification needed:
+# - Poster shows α=32, q/k/v/o, lr 2e-4
+# - This config uses α=8, all 7 modules, lr 1e-4 (sweep's SFT recipe)
+# - Please confirm which settings the poster should list
+#
+# After training, analyze:
+#   1. Accuracy by layer configuration
+#   2. Token length by layer configuration
+#   3. Early vs late layer sensitivity
+#   4. Module specificity (down_proj vs all)
+#   5. Learning rate sensitivity (SFT vs GRPO lr)

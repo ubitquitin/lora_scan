@@ -26,3 +26,9 @@ locations:
     type: random
     fraction: 0.33
     # no `seed` -> draw is seeded by the run seed. Set `seed: 1234` to share one fixed draw.
+  all_minus_early:
+    type: explicit
+    layers: [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+  all_minus_middle:
+    type: explicit
+    layers: [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 20, 21, 22, 23]
