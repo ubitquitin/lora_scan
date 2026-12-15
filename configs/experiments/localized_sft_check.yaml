@@ -71,7 +71,7 @@ training:
   lr_scheduler_type: linear
 
   # Precision - bf16 as specified in sweep recipe
-  bf16: true        # Use bf16 (sweep recipe)
+  bf16: true        # Use bf16 (requires L4/A100/V100, not T4)
   fp16: false
 
   # SFT-specific

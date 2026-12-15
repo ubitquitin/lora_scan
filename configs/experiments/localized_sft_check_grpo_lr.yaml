@@ -52,7 +52,7 @@ training:
   warmup_steps: 0
   lr_scheduler_type: linear
 
-  bf16: true
+  bf16: true        # Requires L4/A100/V100
   fp16: false
 
   dataset_text_field: text
