@@ -24,7 +24,7 @@ name: localized_sft_check
 method: sft  # Base value; will be swept to include 'none' for untuned baseline
 
 # Model configuration
-model: qwen25-1.5b  # 0.5B model as requested
+model: qwen25-3b  # 0.5B model as requested
 dataset: gsm8k
 prompt: chat_gsm8k
 load_in_4bit: false  # FALSE to match our 0.5B B0 adapters (not quantized)

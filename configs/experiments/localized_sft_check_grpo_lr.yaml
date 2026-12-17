@@ -9,7 +9,7 @@ name: localized_sft_check_grpo_lr
 method: sft
 
 # Model configuration
-model: qwen25-1.5b
+model: qwen25-3b
 dataset: gsm8k
 prompt: chat_gsm8k
 load_in_4bit: false  # FALSE to match our 0.5B B0 adapters
