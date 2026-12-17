@@ -25,8 +25,8 @@ method: sft  # Base value; will be swept to include 'none' for untuned baseline
 
 # Model configuration
 model: qwen25-3b  # 0.5B model as requested
-dataset: gsm8k
-prompt: chat_gsm8k
+dataset: mmlu
+prompt: chat
 load_in_4bit: false  # FALSE to match our 0.5B B0 adapters (not quantized)
 
 # LoRA configuration - sweep's SFT recipe

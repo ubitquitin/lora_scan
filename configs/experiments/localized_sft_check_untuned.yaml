@@ -10,8 +10,8 @@ method: none  # No training, just evaluation
 
 # Model configuration
 model: qwen25-3b
-dataset: gsm8k
-prompt: chat_gsm8k
+dataset: mmlu
+prompt: chat
 load_in_4bit: false  # FALSE to match our 0.5B B0 adapters
 
 # Note: lora config is not used for method=none, but included for completeness
